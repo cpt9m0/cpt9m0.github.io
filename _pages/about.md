@@ -21,7 +21,7 @@ permalink: /about/
 {% if site.links.linkedin and site.links.linkedin != "" %}<a href="{{ site.links.linkedin }}" class="icon-link" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
 </div>
 <ul style="margin-top: var(--space-4);">
-<li>Ph.D. Computer Engineering - Texas A&M University (2023-Expected 2027)</li>
+<li>Ph.D. Computer Engineering - Texas A&M University (2023-Expected Spring 2029)</li>
 <li>B.S. Computer Engineering - Iran University of Science and Technology (2017-2022)</li>
 </ul>
 </div>
@@ -31,7 +31,7 @@ permalink: /about/
 <div class="section-card">
 <h3>Education & Research</h3>
 
-<h4>Ph.D. Studies - Texas A&M University (January 2023-Expected December 2027)</h4>
+<h4>Ph.D. Studies - Texas A&M University (January 2023-Expected Spring 2029)</h4>
 <ul>
 <li><strong>GPA:</strong> 3.60/4.00</li>
 <li><strong>Research:</strong> Behavioral access control, least-privilege policy generation, Windows kernel security, malware analysis, AI-driven security analysis</li>
