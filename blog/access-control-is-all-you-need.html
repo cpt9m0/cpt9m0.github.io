@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Control Is All You Need | Ali Ayati</title>
+<meta name="description" content="Why getting access control right eliminates whole classes of security vulnerabilities, and how my PhD research approaches it through Windows kernel internals and LLMs.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="../index.html">Ali Ayati</a>
+<nav><a href="../about.html">About</a><a href="../research.html">Research</a><a href="../publications.html">Publications</a><a href="../projects.html">Projects</a><a href="../teaching.html">Teaching</a><a href="../blog.html" aria-current="page">Blog</a><a href="../news.html">News</a><a href="../cv.html">CV</a></nav>
+</header>
+<main>
+<article class="post">
+<p class="kicker">Blog</p>
+<h1 class="page">Access Control Is All You Need</h1>
+<p class="meta">April 27, 2025 · Ali Ayati</p>
+<p>Access control is the part of system security I keep coming back to. Every operating system, application, and service has to decide who is allowed to do what, and getting that decision right is a lot harder than it sounds.</p>
+<p>I picked &quot;Access Control Is All You Need&quot; as the working title of my PhD thesis because I think most of the damage in security traces back to it. Buffer overflows, privilege escalation, information disclosure: a lot of the worst attacks work because an access control policy was missing, incomplete, or implemented wrong in the first place.</p>
+<h3>Why access control matters</h3>
+<p>Take the Windows kernel. Its access control model is one of the most complicated in any shipping OS, with security descriptors, access tokens, mandatory integrity levels, and privilege checks scattered across hundreds of system calls. You can&#x27;t build something secure on Windows without understanding how those pieces fit together, and most of the time they don&#x27;t fit the way the documentation implies.</p>
+<p>My research digs into three questions:</p>
+<ul>
+<li>how access control models change across OS versions, and where backward compatibility quietly opens security gaps</li>
+<li>where access control checks go missing in common software patterns, and how to find those gaps automatically</li>
+<li>how LLMs can help analyze and generate access control policies from plain-language descriptions</li>
+</ul>
+<h3>What&#x27;s next</h3>
+<p>I&#x27;m using this blog to write up what I run into: PhD research, system security, kernel work, and whatever side projects pull me off course. If you work on access control, EDR systems, or applying LLMs to security problems, get in touch. More soon on Windows internals, kernel driver development, and acoustic side-channel attacks.</p>
+<p><a href="../blog.html">All posts</a></p>
+</article>
+</main>
+<footer>Ali Ayati · Ph.D. Student in Computer Engineering, Texas A&amp;M University · Expected Spring 2029<br>
+<a href="mailto:ali.a@tamu.edu">ali.a@tamu.edu</a> · <a href="https://github.com/cpt9m0">GitHub</a> · <a href="https://www.linkedin.com/in/aliayati/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=umACieAAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://twitter.com/itayaila">Twitter</a> · <a href="../cv.html">CV</a> · <a href="../files/resume.pdf">Resume PDF</a></footer>
+</div>
+</body>
+</html>

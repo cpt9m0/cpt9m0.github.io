@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Ali Ayati</title>
+<meta name="description" content="Explore Ali Ayati's research in systems security, access control, Windows kernel instrumentation, scalable malware analysis, and LLM-assisted cybersecurity.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html">Ali Ayati</a>
+<nav><a href="about.html">About</a><a href="research.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="blog.html">Blog</a><a href="news.html">News</a><a href="cv.html">CV</a></nav>
+</header>
+<main>
+
+<h1 class="page">Research</h1>
+<p class="lede">Behavioral access control, Windows kernel security, scalable malware analysis, and AI-driven security analysis.</p>
+<div class="section">
+<h2>Behavioral Access Control</h2>
+<p>My primary research derives least-privilege access-control policies from observed software behavior, then enforces those policies to block malicious execution paths before runtime compromise. The goal is prevention, not detection after the fact, with low false positive rates on real workloads.</p>
+<p>This work connects operating-system policy enforcement, kernel-level monitoring, and scalable behavioral analysis to provide strong security guarantees while maintaining low false positive rates.</p>
+<p>In September 2026, this work won Best Research Presentation at the inaugural Texas Security Workshop for "Towards Automated Behavioral Access-Control Rule Generation". <a href="blog/best-research-presentation-award-at-the-texas-security-workshop-2026.html">Read the post</a></p>
+</div>
+<div class="section">
+<h2>Endpoint Detection and Response</h2>
+<p>I develop real-time Windows-based Endpoint Detection and Response (EDR) systems that operate at the kernel level. This work uses C/C++ kernel-mode drivers for low-latency system call interception and high-performance threat monitoring.</p>
+<p>My current research includes benchmarking prevention algorithms, analyzing large kernel trace datasets, and building automated evaluation frameworks for malware prevention metrics such as TPR, FPR, precision, and robustness across diverse samples.</p>
+<p><a href="projects.html">See the Real-time Windows EDR System on the Projects page</a></p>
+</div>
+<div class="section">
+<h2>Scalable Security Data Analysis</h2>
+<p>I build analysis pipelines for large-scale security datasets, including parallelized processing of 60M+ kernel trace events. These pipelines use hierarchical data structures, graph analysis, and anomaly detection to identify discriminative access patterns at scale.</p>
+</div>
+<div class="section">
+<h2>Acoustic Side-Channel Attacks</h2>
+<p>My work on acoustic side-channel attacks (ASCAs) explores the viability of recovering keystrokes from recordings of keyboard clicks in noisy, real-world environments. By combining traditional signal processing techniques with large language models for post-processing correction, we have demonstrated state-of-the-art accuracy for ASCAs under unconstrained recording conditions.</p>
+<ul>
+<li><strong>Key result:</strong> LLM-assisted correction of noisy spectrogram transcripts significantly improves keystroke recovery accuracy in real-world conditions</li>
+<li><strong>Published at:</strong> USENIX WOOT '25</li>
+</ul>
+<p><a href="projects.html">See EchoCrypt on the Projects page</a> · <a href="publications.html">Publication</a></p>
+</div>
+<div class="section">
+<h2>LLMs in Cybersecurity</h2>
+<p>I explore applications of large language models in cybersecurity, including:</p>
+<ul>
+<li>Automated vulnerability detection and analysis</li>
+<li>Security policy generation and verification</li>
+<li>Assistance in reverse engineering and binary analysis</li>
+<li>Natural language interfaces for security monitoring and incident response</li>
+</ul>
+</div>
+<div class="section">
+<h2>Reverse Engineering &amp; Software Security</h2>
+<p>My research in reverse engineering covers both static and dynamic analysis techniques for understanding software behavior, identifying vulnerabilities, and developing defensive measures. I work with Windows PE binaries, kernel-mode drivers, and embedded systems firmware.</p>
+</div>
+
+</main>
+<footer>Ali Ayati · Ph.D. Student in Computer Engineering, Texas A&amp;M University · Expected Spring 2029<br>
+<a href="mailto:ali.a@tamu.edu">ali.a@tamu.edu</a> · <a href="https://github.com/cpt9m0">GitHub</a> · <a href="https://www.linkedin.com/in/aliayati/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=umACieAAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://twitter.com/itayaila">Twitter</a> · <a href="cv.html">CV</a> · <a href="files/resume.pdf">Resume PDF</a></footer>
+</div>
+</body>
+</html>

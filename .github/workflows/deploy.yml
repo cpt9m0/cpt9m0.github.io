@@ -21,19 +21,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.2'
-          bundler-cache: true
-
-      - name: Build site
-        run: bundle exec jekyll build
-        env:
-          JEKYLL_ENV: production
+      - name: Prepare site output
+        run: |
+          mkdir -p _site
+          cp -r index.html about.html research.html publications.html projects.html teaching.html blog.html news.html cv.html 404.html style.css robots.txt favicon.ico favicon.svg blog files hermes-backup images _site/
+          cp CNAME _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
 
   deploy:
     environment:

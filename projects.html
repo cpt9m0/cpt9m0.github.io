@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Ali Ayati</title>
+<meta name="description" content="Selected systems security, machine learning, and infrastructure projects by Ali Ayati.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html">Ali Ayati</a>
+<nav><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html" aria-current="page">Projects</a><a href="teaching.html">Teaching</a><a href="blog.html">Blog</a><a href="news.html">News</a><a href="cv.html">CV</a></nav>
+</header>
+<main>
+
+<h1 class="page">Projects</h1>
+<p class="lede">Selected systems security, machine learning, and infrastructure projects.</p>
+<div class="section">
+<h2>Real-time Windows EDR System</h2>
+<p class="meta">January 2024 - Present</p>
+<ul>
+<li>Architected a real-time Windows Endpoint Detection and Response system with C/C++ kernel-mode drivers for low-latency system call interception.</li>
+<li>Designed and benchmarked 7+ prevention algorithms, reducing false positive rates to less than 1.0% while maintaining robust prevention capabilities.</li>
+<li>Engineered a parallelized analysis pipeline for 60M+ kernel trace events using hierarchical structures and anomaly detection.</li>
+<li>Developed automated evaluation infrastructure across 6,000+ malware and benign samples for prevention metrics including TPR, FPR, and precision.</li>
+<li>Built proactive access-control generation techniques that prevent malware execution by enforcing blocking rules before runtime execution.</li>
+</ul>
+</div>
+<div class="section">
+<h2>AttackSurf</h2>
+<p><a href="https://github.com/cpt9m0/attacksurf">GitHub repository</a></p>
+<ul>
+<li>Open-source platform that scans a small team's internet-facing assets for security weaknesses and backs every finding with evidence.</li>
+<li>AI is used only to prioritize and explain fixes, never to invent findings.</li>
+<li>I mentor the capstone team building it and maintain the core platform and scanners.</li>
+</ul>
+</div>
+<div class="section">
+<h2>EchoCrypt: High-Performance Side-Channel Analysis Framework</h2>
+<p class="meta">August 2024 - March 2025</p>
+<p><a href="https://github.com/Botacin-s-Lab/EchoCrypt">GitHub repository</a></p>
+<ul>
+<li>Developed a modular acoustic side-channel attack framework integrating Vision Transformers, Swin Transformers, and large language models for keystroke recovery in noisy environments.</li>
+<li>Optimized inference and evaluation pipelines to achieve 90%+ recovery accuracy across unconstrained recordings, about 96% ROUGE-L on the Phone dataset and about 94% on the Zoom dataset using a 3B-parameter model.</li>
+<li>Implemented LoRA fine-tuning for LLaMA models, reducing memory requirements by approximately 90% while retaining strong contextual correction performance.</li>
+<li>Built reproducible PyTorch and CUDA data augmentation and benchmarking pipelines across diverse Zoom and phone audio datasets.</li>
+</ul>
+</div>
+<div class="section">
+<h2>Interactive Malware Feature Engineering Lab</h2>
+<p class="meta">October 2024 - November 2025</p>
+<p><a href="https://lab.ali-ayati.com">lab.ali-ayati.com</a></p>
+<ul>
+<li>Architected and deployed a containerized web application with Docker, Nginx, and Gunicorn for real-time malware feature experimentation.</li>
+<li>Engineered a Django backend for budget-constrained Random Forest training jobs over 33+ static PE features.</li>
+<li>Designed an interactive interface that provides real-time feature-importance feedback and makes malware analysis workflows more accessible.</li>
+<li>Configured production deployment components to support concurrent user sessions and iterative model training.</li>
+</ul>
+</div>
+<div class="section">
+<h2>CodART: An Automated Refactoring System</h2>
+<p class="meta">B.S. thesis, Iran University of Science and Technology</p>
+<p><a href="https://github.com/m-zakeri/CodART">GitHub repository</a></p>
+<p>Automated refactoring system developed as my undergraduate thesis, advised by Dr. Saeed Parsa.</p>
+</div>
+
+</main>
+<footer>Ali Ayati · Ph.D. Student in Computer Engineering, Texas A&amp;M University · Expected Spring 2029<br>
+<a href="mailto:ali.a@tamu.edu">ali.a@tamu.edu</a> · <a href="https://github.com/cpt9m0">GitHub</a> · <a href="https://www.linkedin.com/in/aliayati/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=umACieAAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://twitter.com/itayaila">Twitter</a> · <a href="cv.html">CV</a> · <a href="files/resume.pdf">Resume PDF</a></footer>
+</div>
+</body>
+</html>

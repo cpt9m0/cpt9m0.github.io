@@ -1,47 +1,15 @@
-# Ali Ayati - Personal Website
+# ali-ayati.com
 
-Source code for [ali-ayati.com](https://ali-ayati.com) — my personal academic webpage.
+Personal website of Ali Ayati. Plain HTML pages plus one small shared
+`style.css`. No JavaScript, no build step, mobile friendly, dark mode
+follows the system setting.
 
-Built with [Jekyll](https://jekyllrb.com/) using the [Academic Website Template](https://github.com/sbryngelson/academic-website-template).
+Pages: `index.html`, `about.html`, `research.html`,
+`publications.html`, `projects.html`, `teaching.html`, `blog.html`
+(posts in `blog/`), `news.html`, `cv.html`. Resume PDF is in
+`files/resume.pdf`.
 
-## Live URLs
-
-1. [cpt9m0.github.io](https://cpt9m0.github.io)
-2. [ali-ayati.com](https://ali-ayati.com)
-
-## Usage
-
-```sh
-# Install JS dependencies and Ruby gems
-npm run build:js
-bundle install
-
-# Build and serve with live reload
-bundle exec jekyll serve --livereload
-
-# Build JS, then Jekyll build
-npm run build
-
-# Full: build JS then serve
-npm run serve
-```
-
-## Development
-
-- Branch `dev` for development; merge to `main` for production.
-- GitHub Actions on pushes to `main` builds and deploys to GitHub Pages.
-
-## Features
-
-- Personal profile and biography
-- BibTeX-powered publications via Jekyll Scholar
-- Research overview
-- Teaching experience
-- Technical blog
-- Dark mode with system preference detection
-- Site-wide search (Cmd+K)
-- Copy BibTeX button
-
-## Credits
-
-Based on the [Academic Website Template](https://github.com/sbryngelson/academic-website-template) by S. Bryngelson.
+Production deploys to GitHub Pages on push to `main`
+(`.github/workflows/deploy.yml`). Every pull request gets a Cloudflare
+Pages preview that is deleted automatically when the PR closes; see
+`docs/preview-deployments.md`.

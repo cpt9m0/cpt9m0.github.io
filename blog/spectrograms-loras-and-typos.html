@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectrograms, LoRAs, and Typos: Inside an Acoustic Side-Channel Attack Pipeline | Ali Ayati</title>
+<meta name="description" content="A technical walkthrough of the EchoCrypt acoustic side-channel pipeline: Mel spectrograms, Vision Transformers, and QLoRA-fine-tuned LLM typo correction for keystroke recovery.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="../index.html">Ali Ayati</a>
+<nav><a href="../about.html">About</a><a href="../research.html">Research</a><a href="../publications.html">Publications</a><a href="../projects.html">Projects</a><a href="../teaching.html">Teaching</a><a href="../blog.html" aria-current="page">Blog</a><a href="../news.html">News</a><a href="../cv.html">CV</a></nav>
+</header>
+<main>
+<article class="post">
+<p class="kicker">Blog</p>
+<h1 class="page">Spectrograms, LoRAs, and Typos: Inside an Acoustic Side-Channel Attack Pipeline</h1>
+<p class="meta">July 6, 2026 · Ali Ayati</p>
+<p>This is the technical follow-up to <a href="your-zoom-call-is-leaking-your-password.html">my post on why your Zoom call might be leaking your password</a>. If you want the &quot;should I be worried&quot; version, read that one. This one is for people who want to know exactly how a stream of keyboard clicks turns into recovered text, including the parts that didn&#x27;t work.</p>
+<p>The full paper is <a href="https://www.usenix.org/system/files/woot25-ayati.pdf">Making Acoustic Side-Channel Attacks on Noisy Keyboards Viable with LLM-Assisted Spectrograms&#x27; Typo Correction</a> (USENIX WOOT &#x27;25), and the code and fine-tuned weights are public on <a href="https://github.com/Botacin-s-Lab/EchoCrypt">GitHub</a> and <a href="https://huggingface.co/seyyedaliayati/zoom_model">HuggingFace</a>.</p>
+<h3>The pipeline, end to end</h3>
+<pre><code>Audio → separate keystrokes → inject noise → time-shift → Mel spectrogram
+      → frequency/time masking → classifier (CoAtNet / Vision Transformer)
+      → LLM-based correction</code></pre>
+<p>Each keystroke recording (25 presses per key, across the 36 alphanumeric keys, giving 900 samples per dataset) gets split into individual <code>.wav</code> files using energy-peak detection on the FFT. Each one becomes a Mel spectrogram, a visual representation of frequency content over time, which turns &quot;classify this keystroke&quot; into an image classification problem.</p>
+<h3>Why the accuracy numbers you&#x27;ve seen elsewhere are misleading</h3>
+<p>Most prior ASCA papers report accuracy on spectrograms generated from clean recordings. Ours does too, as a baseline. We re-implemented the CoAtNet architecture from the paper we were building on, since the original didn&#x27;t specify its exact configuration, and got 96.45% mean accuracy on phone recordings and 96.67% on Zoom recordings, both a few points above the numbers we were comparing against.</p>
+<p>Then we ran the identical model against noisy input, injecting Gaussian noise directly into the waveform before spectrogram generation, at three calibrated levels (Low/Medium/High, tuned so post-classification accuracy landed around 95/85/70%). The same CoAtNet model that hit 99% on clean audio dropped to 58% on noisy audio. That&#x27;s the number that matters, and it&#x27;s the number almost nobody reports.</p>
+<h3>Trying five Vision Transformers, and what actually happened</h3>
+<p>Our hypothesis going in was that Vision Transformers, with self-attention that can capture long-range structure across a spectrogram, might handle noise better than a CNN-based CoAtNet. We tested five: ViT, Swin, DeiT, CLIP, and BEiT, each fed spectrograms two ways (bilinear-resized from 64×64, or generated natively at 224×224).</p>
+<p>The honest result is mixed. BEiT edged out CoAtNet slightly (97.6% vs 96.45% on phone recordings, direct transformation), but CLIP was consistently the weakest performer and, on the Zoom dataset with direct-transformation spectrograms, collapsed to 2.7% accuracy, essentially random guessing. That&#x27;s almost certainly because CLIP&#x27;s vision encoder was designed to sit next to a text encoder for multimodal retrieval, and repurposing just half of that architecture for a narrow, single-modality classification task throws away exactly what it&#x27;s good at.</p>
+<p>More telling than any single number: several VT/dataset combinations showed enormous seed-to-seed variance, with standard deviations near 45-49 percentage points on some Zoom configurations. That means the same model, trained twice, can land anywhere from near-zero to near-perfect depending on random initialization. With only 900 samples per dataset that&#x27;s not surprising, and we didn&#x27;t tune VT hyperparameters at all, so there&#x27;s real headroom left here for anyone who wants to push this further.</p>
+<h3>The actual novelty: fixing keystroke &quot;typos&quot; with an LLM instead of a bigger classifier</h3>
+<p>Rather than trying to squeeze more accuracy out of the classifier alone, we treated its noisy output as a sentence full of typos and handed the correction problem to a language model. The prompt is deliberately simple: few-shot, no fine-tuning required for the base version.</p>
+<pre><code>System: You are an expert in correcting typos in sentences.
+
+User: Here are pairs of sentences with typos; learn from them:
+
+sentence: {noisy example 1}
+corrected: {true example 1}
+
+sentence: {noisy example 2}
+corrected: {true example 2}
+
+Now, please correct these sentences and output only the corrected
+version with no additional text: {actual noisy sentence}</code></pre>
+<p>This works because the errors coming out of the classifier aren&#x27;t like typical typos. They&#x27;re not adjacent-key slips a spell-checker is tuned for, they&#x27;re closer to random character substitutions and deletions caused by waveform noise, sometimes without clear word boundaries. Fixing that requires actually inferring what sentence was probably intended, not looking up nearby dictionary words.</p>
+<p>We benchmarked GPT-4o against Llama-3.2-1B, -3B, and Llama-3.1-8B, all used zero/few-shot with no fine-tuning, across 1,000 test sentences from the EnglishTense dataset at each noise level. GPT-4o was the strongest and most consistent performer overall. But on the phone dataset specifically, at low and moderate noise, a fine-tuned 3B Llama model actually beat it.</p>
+<h3>Making it fit in your pocket: QLoRA fine-tuning</h3>
+<p>GPT-4o is roughly 200B parameters. Running that as part of an attack pipeline is expensive and slow, which matters if you&#x27;re trying to show this isn&#x27;t just a cloud-scale research toy. So we fine-tuned Llama-3.2-3B, 67x smaller, using QLoRA: freeze the pretrained weights, train only a pair of small low-rank update matrices (<code>W = W₀ + AB</code>), quantize for efficiency.</p>
+<p>Training ran three epochs, one each at increasing noise levels (low, then medium, then high), using the classifier&#x27;s noisy predictions as input and the ground-truth sentences as target. The result is a model with about 1.5% of GPT-4o&#x27;s parameter count that reaches at least 90% of its correction performance across every metric we measured (BLEU, ROUGE, METEOR), and actually surpasses GPT-4o on the phone dataset in low and moderate noise. Fine-tuning gave the biggest lift exactly where you&#x27;d expect: at high noise, BLEU score improved by 430-500% over the non-fine-tuned 3B baseline, versus a much smaller gain at low noise where there wasn&#x27;t much room left to improve.</p>
+<p>That&#x27;s the part I think is most underappreciated about the result. You don&#x27;t need frontier-model scale to make this correction step work. A small model, fine-tuned on the right kind of noisy-to-clean pairs, gets you most of the way there, cheaply enough to run locally.</p>
+<h3>What we didn&#x27;t solve</h3>
+<p>The limits are worth stating plainly, because they&#x27;re real. The acoustic dataset only covers 25 samples per key on a single keyboard (a MacBook Pro), excludes space, backspace, and enter entirely, and uses synthetic Gaussian noise rather than authentic ambient sound like cafe chatter or street noise. Every number in this post should be read as &quot;this is what&#x27;s achievable under these specific conditions,&quot; not &quot;this is a deployed attack against your keyboard.&quot; Closing that gap, with more devices, real noise, and a broader key set, is exactly what future work needs to do.</p>
+<p><a href="../blog.html">All posts</a></p>
+</article>
+</main>
+<footer>Ali Ayati · Ph.D. Student in Computer Engineering, Texas A&amp;M University · Expected Spring 2029<br>
+<a href="mailto:ali.a@tamu.edu">ali.a@tamu.edu</a> · <a href="https://github.com/cpt9m0">GitHub</a> · <a href="https://www.linkedin.com/in/aliayati/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=umACieAAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://twitter.com/itayaila">Twitter</a> · <a href="../cv.html">CV</a> · <a href="../files/resume.pdf">Resume PDF</a></footer>
+</div>
+</body>
+</html>
