@@ -61,7 +61,6 @@ jobs:
               'Cloudflare Pages preview is ready.',
               '',
               `Preview: ${aliasUrl}`,
-              `Deployment: ${deploymentUrl}`,
               `Commit: ${process.env.COMMIT_SHA}`,
               '',
               'This preview is deleted automatically when the PR closes.'
