@@ -34,7 +34,7 @@ permalink: /about/
 <h4>Ph.D. Studies - Texas A&M University (January 2023-Expected December 2027)</h4>
 <ul>
 <li><strong>GPA:</strong> 3.60/4.00</li>
-<li><strong>Research:</strong> Systems security, access control, kernel-level instrumentation, AI-driven security analysis</li>
+<li><strong>Research:</strong> Behavioral access control, least-privilege policy generation, Windows kernel security, malware analysis, AI-driven security analysis</li>
 <li><strong>Coursework:</strong> Software Security, Software Reverse Engineering, Large Language Models, Deep Learning, Operating Systems, Reinforcement Learning</li>
 <li><strong>Thesis:</strong> "Access Control Is All You Need"</li>
 <li><strong>Advisor:</strong> <a href="https://marcusbotacin.github.io/">Prof. Dr. Marcus Botacin</a></li>
@@ -59,15 +59,19 @@ permalink: /about/
 <div class="section-card">
 <h3>Experience</h3>
 
-<h4>Software Engineer Intern - Inertia Systems</h4>
-<p><em>May 2026 - August 2026</em></p>
+<h4>Director of AI Research - Austin AI Hub</h4>
+<p><em>Starting January 2027</em></p>
 <ul>
-<li>Focused on full-stack feature delivery, cloud automation, and AI-driven data pipelines.</li>
-<li>Parsed Revit (BIM) structural files into a Graph Database to build a RAG pipeline for intelligent contextual search.</li>
-<li>Architected a cloud-based background scheduling engine built on PHP, Doctrine ORM, and AWS infrastructure (EventBridge, S3, SSM).</li>
-<li>Built a React 19/TypeScript toast engine for the frontend design system, covered by 80+ Vitest unit and accessibility tests.</li>
-<li>Optimized database write overhead by 60% and secured multi-tenant data boundaries on batch operations.</li>
-<li>Authored 15+ merged PRs, reviewed 10+ teammate PRs, and leveraged AI coding agents under strict code-review and testing standards.</li>
+<li>Leading AI research programming and workshops for the Austin AI Hub community.</li>
+</ul>
+
+<h4>Software Engineer Intern - Inertia Systems</h4>
+<p><em>December 2026 - Present; May 2026 - August 2026</em></p>
+<ul>
+<li>Returned for spring to work on blade ai, Inertia's connected construction intelligence platform.</li>
+<li>Summer 2026: parsed Revit (BIM) structural files into a graph database to build a RAG pipeline for intelligent contextual search.</li>
+<li>Summer 2026: architected a cloud-based background scheduling engine built on PHP, Doctrine ORM, and AWS infrastructure (EventBridge, S3, SSM).</li>
+<li>Summer 2026: built a React 19/TypeScript toast engine for the frontend design system, covered by 80+ Vitest unit and accessibility tests.</li>
 </ul>
 
 <h4>Research Assistant - Botacin's Lab, Texas A&M University</h4>
@@ -101,10 +105,10 @@ permalink: /about/
 
 <div class="section-card">
 <h3>Skills</h3>
-<p><strong>Programming Languages:</strong> Python, C, C++, Java</p>
-<p><strong>Databases:</strong> SQL, MongoDB, Redis, Amazon RDS</p>
+<p><strong>Programming Languages:</strong> Python, TypeScript, PHP, C, C++, Java</p>
+<p><strong>Databases:</strong> SQL, Graph Databases, MongoDB, Redis, Amazon RDS</p>
 <p><strong>Systems & Security:</strong> Windows Kernel-Mode Driver Framework, PE files, ANTLR, Ghidra, YARA</p>
-<p><strong>Backend & Web:</strong> Django, HTML, CSS, FastAPI, Flask</p>
+<p><strong>Backend & Web:</strong> Django, React 19, FastAPI, Flask, Doctrine ORM, HTML, CSS</p>
 <p><strong>Machine Learning:</strong> Graph analysis, Random Forest, PyTorch, PEFT, LoRA/QLoRA</p>
-<p><strong>DevOps & Tooling:</strong> Git, CI/CD, Docker, Linux</p>
+<p><strong>DevOps & Tooling:</strong> AWS (EventBridge, S3, SSM), Git, CI/CD, Docker, Linux, Vitest</p>
 </div>

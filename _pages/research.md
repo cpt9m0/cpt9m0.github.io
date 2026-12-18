@@ -8,8 +8,8 @@ permalink: /research/
 # Research
 
 <div class="section-card">
-<h3>System Access Control</h3>
-<p>My primary research focuses on access control mechanisms for proactive malware prevention. I investigate how system behavior can be modeled, converted into enforceable policies, and used to block malicious execution paths before runtime compromise.</p>
+<h3>Behavioral Access Control</h3>
+<p>My primary research derives least-privilege access-control policies from observed software behavior, then enforces those policies to block malicious execution paths before runtime compromise. The goal is prevention, not detection after the fact, with low false positive rates on real workloads.</p>
 <p>This work connects operating-system policy enforcement, kernel-level monitoring, and scalable behavioral analysis to provide strong security guarantees while maintaining low false positive rates.</p>
 </div>
 

@@ -42,3 +42,13 @@ permalink: /projects/
 <li>Configured production deployment components to support concurrent user sessions and iterative model training.</li>
 </ul>
 </div>
+
+<div class="section-card">
+<h3>AttackSurf</h3>
+<p><a href="https://github.com/cpt9m0/attacksurf" target="_blank" rel="noopener noreferrer">GitHub repository</a></p>
+<ul>
+<li>Open-source platform that scans a small team's internet-facing assets for security weaknesses and backs every finding with evidence.</li>
+<li>AI is used only to prioritize and explain fixes, never to invent findings.</li>
+<li>I mentor the capstone team building it and maintain the core platform and scanners.</li>
+</ul>
+</div>
